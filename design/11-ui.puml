@@ -1,0 +1,52 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.ui" {
+class Main <<composition root>> {
+  - open(file, output) : Hotel
+  + main(args)
+}
+class ConsoleMenu {
+  - h : Hotel
+  - in : Scanner
+  + run()
+}
+class Scenarios {
+  - fresh : Function
+  - failures : int
+  + run()
+}
+class Hotel <<record>> {
+  + desk() : Desk
+  + history() : CommandHistory
+  + reports() : Reports
+  + rooms() : Map
+}
+class HotelClock {
+  - source : Clock
+  - override : LocalDate
+  + date(date)
+  + instant() : Instant
+}
+}
+package "java.time" {
+abstract class Clock <<JDK>>
+}
+Main ..> ConsoleMenu
+Main ..> Hotel
+Main ..> Scenarios
+ConsoleMenu "1" --> "1" Hotel
+ConsoleMenu --> Scenarios
+Scenarios ..> Hotel
+Hotel --> HotelClock
+Clock <|-- HotelClock
+HotelClock --> Clock : source
+@enduml

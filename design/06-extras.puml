@@ -1,0 +1,47 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.pricing" {
+interface PriceCalculator <<Component>> {
+  + subtotal(room, nights) : BigDecimal
+}
+class RoomCharge <<ConcreteComponent>> {
+  + subtotal(room, nights)
+}
+abstract class Extra <<Decorator>> {
+  - inner : PriceCalculator
+  + subtotal(room, nights)
+  # fee(nights) : BigDecimal
+}
+class ExtraBed {
+  # fee(nights)
+}
+class AirportPickup {
+  # fee(nights)
+}
+class LateCheckout {
+  # fee(nights)
+}
+}
+package "hotel.model" {
+class "Booking.Builder" as Builder {
+  - extras : PriceCalculator
+  + airportPickup() : Builder
+}
+}
+PriceCalculator <|.. RoomCharge
+PriceCalculator <|.. Extra
+Extra "1" --> "1" PriceCalculator : wraps
+Extra <|-- ExtraBed
+Extra <|-- AirportPickup
+Extra <|-- LateCheckout
+Builder --> PriceCalculator
+@enduml

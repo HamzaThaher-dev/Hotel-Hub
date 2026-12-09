@@ -1,0 +1,85 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.model" {
+class Booking <<Product>> {
+  - id : String
+  - total : Money
+  + total() : Money
+  + state() : BookingState
+}
+class "Booking.Builder" as Builder <<Builder>> {
+  - guest : Guest
+  - room : Room
+  + dates(first, last) : Builder
+  + extraBed() : Builder
+  + build(policy) : Booking
+}
+class Guest <<record>> {
+  + name() : String
+  + phone() : Optional
+}
+class Email <<value>> {
+  + value() : String
+}
+enum Membership {
+  REGULAR
+  SILVER
+  GOLD
+}
+class DateRange <<value>> {
+  + start() : LocalDate
+  + end() : LocalDate
+  + nights() : long
+  + overlaps(other) : boolean
+}
+class Money <<value>> {
+  + amount() : BigDecimal
+  + times(factor) : Money
+}
+abstract class Room {
+  - number : int
+  - status : RoomStatus
+  + charge(nights) : BigDecimal
+  + change(expected, next)
+}
+class SingleRoom {
+  + charge(nights)
+}
+class DoubleRoom {
+  + charge(nights)
+}
+class SuiteRoom {
+  + charge(nights)
+}
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  DIRTY
+  MAINTENANCE
+}
+class HotelException <<exception>> {
+  + HotelException(message)
+}
+}
+Builder ..> Booking : builds
+Booking "0..*" --> "1" Guest
+Booking "0..*" --> "1" Room
+Booking "1" *-- "1" DateRange
+Booking "1" *-- "1" Money : total
+Guest "1" --> "1" Email
+Guest --> Membership
+Room --> RoomStatus
+Room <|-- SingleRoom
+Room <|-- DoubleRoom
+Room <|-- SuiteRoom
+DateRange ..> HotelException
+@enduml

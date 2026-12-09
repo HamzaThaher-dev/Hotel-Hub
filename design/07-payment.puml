@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.payment" {
+interface PaymentGateway <<Target>> {
+  + charge(reference, amount) : String
+  + refund(transaction, amount)
+}
+class PayFastAdapter <<Adapter>> {
+  - key : String
+  + charge(reference, amount)
+  + refund(transaction, amount)
+}
+class GlobalPayAdapter <<Adapter>> {
+  - token : String
+  + charge(reference, amount)
+  + refund(transaction, amount)
+}
+class Receipt <<record>> {
+  + transaction() : String
+  + refund(amount)
+}
+}
+package "com.thirdparty" {
+class PayFastClient <<Adaptee>> {
+  + makeTxn(key, cents, iso) : int
+  + reverseTxn(key, cents) : int
+}
+class GlobalPayGateway <<Adaptee>> {
+  + charge(token, amount, currency, ref) : String
+  + refund(token, id, amount)
+}
+class "GlobalPayGateway.GlobalPayException" as GlobalPayException <<exception>>
+}
+package "hotel.model" {
+class Booking
+}
+PaymentGateway <|.. PayFastAdapter
+PaymentGateway <|.. GlobalPayAdapter
+PayFastAdapter "1" --> "1" PayFastClient
+GlobalPayAdapter "1" --> "1" GlobalPayGateway
+GlobalPayGateway ..> GlobalPayException
+Receipt "0..*" --> "1" PaymentGateway : original provider
+Booking "1" *-- "0..1" Receipt
+@enduml

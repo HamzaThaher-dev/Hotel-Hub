@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.command" {
+interface Command {
+  + execute()
+  + undo()
+  + description() : String
+}
+class CommandHistory <<Invoker>> {
+  - done : Deque
+  - undone : Deque
+  + execute(command)
+  + undo()
+  + redo()
+}
+abstract class BookingCommand <<Command>> {
+  # desk : Desk
+  # booking : Booking
+  - before, after : BookingState
+  + execute()
+  + undo()
+  # apply()
+  # reverse(previous)
+}
+class CreateBookingCommand {
+  # apply()
+  # reverse(previous)
+}
+class CheckInCommand {
+  # apply()
+  # reverse(previous)
+}
+class CheckOutCommand {
+  # apply()
+  # reverse(previous)
+}
+class CancelBookingCommand {
+  # apply()
+  # reverse(previous)
+}
+}
+package "hotel.service" {
+class Desk <<Receiver>>
+}
+CommandHistory "1" o-- "0..*" Command
+Command <|.. BookingCommand
+BookingCommand --> Desk
+BookingCommand <|-- CreateBookingCommand
+BookingCommand <|-- CheckInCommand
+BookingCommand <|-- CheckOutCommand
+BookingCommand <|-- CancelBookingCommand
+@enduml

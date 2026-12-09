@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.service" {
+class Desk <<Context>> {
+  + pricing(policy)
+  + prepare(builder)
+  + cancel(booking)
+}
+}
+package "hotel.pricing" {
+interface PricingPolicy <<Strategy>> {
+  + quote(subtotal, dates, guest) : Money
+  + adjust(subtotal, dates, guest) : BigDecimal
+}
+class Standard {
+  + adjust(subtotal, dates, guest)
+}
+class RamadanOffer {
+  + adjust(subtotal, dates, guest)
+}
+interface RefundPolicy <<Strategy>> {
+  + refund(booking, today) : Money
+}
+class NoticeRefund {
+  + refund(booking, today)
+}
+class GoldRefund {
+  + refund(booking, today)
+}
+}
+Desk "1" --> "1" PricingPolicy : active
+Desk "1" --> "1..*" RefundPolicy : by membership
+PricingPolicy <|.. Standard
+PricingPolicy <|.. RamadanOffer
+RefundPolicy <|.. NoticeRefund
+RefundPolicy <|.. GoldRefund
+@enduml

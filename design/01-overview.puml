@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.ui" {
+class Main <<composition root>>
+class ConsoleMenu
+}
+package "hotel.service" {
+class Desk
+class Reports
+}
+package "hotel.model" {
+class Booking
+class Guest
+abstract class Room
+abstract class BookingState
+}
+package "hotel.events" {
+class EventBus
+}
+package "hotel.repository" {
+interface BookingRepository
+}
+package "hotel.payment" {
+interface PaymentGateway
+}
+package "hotel.pricing" {
+interface PricingPolicy
+}
+package "hotel.command" {
+class CommandHistory
+}
+Main ..> ConsoleMenu
+ConsoleMenu ..> Desk
+ConsoleMenu ..> CommandHistory
+Desk --> BookingRepository
+Reports --> BookingRepository
+Desk --> EventBus
+Desk --> PaymentGateway
+Desk --> PricingPolicy
+BookingRepository "1" o-- "0..*" Booking
+Booking "0..*" --> "1" Guest
+Booking "0..*" --> "1" Room
+Booking "1" *-- "1" BookingState
+@enduml

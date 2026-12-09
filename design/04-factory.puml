@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.inventory" {
+class RoomLoader {
+  - factories : Map
+  + load(file) : Map
+}
+abstract class RoomFactory <<Creator>> {
+  + make(number, status) : Room
+  # createRoom(number, status) : Room
+}
+class SingleFactory {
+  # createRoom(number, status)
+}
+class DoubleFactory {
+  # createRoom(number, status)
+}
+class SuiteFactory {
+  # createRoom(number, status)
+}
+}
+package "hotel.model" {
+abstract class Room
+class SingleRoom
+class DoubleRoom
+class SuiteRoom
+}
+RoomLoader "1" o-- "1..*" RoomFactory
+RoomFactory ..> Room
+RoomFactory <|-- SingleFactory
+SingleFactory ..> SingleRoom : creates
+Room <|-- SingleRoom
+RoomFactory <|-- DoubleFactory
+DoubleFactory ..> DoubleRoom : creates
+Room <|-- DoubleRoom
+RoomFactory <|-- SuiteFactory
+SuiteFactory ..> SuiteRoom : creates
+Room <|-- SuiteRoom
+@enduml

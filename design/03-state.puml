@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.model" {
+class Booking <<Context>> {
+  - state : BookingState
+  + transition(next)
+}
+abstract class BookingState <<State>> {
+  + pay() : BookingState
+  + checkIn() : BookingState
+  + checkOut() : BookingState
+  + cancel() : BookingState
+  + noShow() : BookingState
+  + reservesDates() : boolean
+  + earnsRevenue() : boolean
+}
+class Pending {
+  + pay()
+  + cancel()
+}
+class Confirmed {
+  + checkIn()
+  + cancel()
+  + noShow()
+}
+class CheckedIn {
+  + checkOut()
+}
+class CheckedOut
+class Cancelled
+class NoShow
+}
+Booking "1" *-- "1" BookingState
+BookingState <|-- Pending
+BookingState <|-- Confirmed
+BookingState <|-- CheckedIn
+BookingState <|-- CheckedOut
+BookingState <|-- Cancelled
+BookingState <|-- NoShow
+@enduml

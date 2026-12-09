@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.service" {
+class Desk {
+  - clock : Clock
+  - pricing : PricingPolicy
+  - provider : PaymentGateway
+  + create(booking)
+  + pay(booking)
+  + checkIn(booking)
+  + checkOut(booking)
+  + cancel(booking)
+  + noShow(booking)
+}
+class Reports {
+  - roomCount : int
+  + monthly(month) : String
+  + export(month, path)
+}
+}
+package "hotel.repository" {
+interface BookingRepository {
+  + all() : List
+  + add(booking)
+  + remove(booking)
+  + get(id) : Booking
+}
+class MemoryBookings {
+  - items : Map
+  + all() : List
+  + get(id) : Booking
+}
+}
+package "hotel.events" {
+class EventBus
+class Housekeeping
+}
+package "hotel.model" {
+class Booking
+}
+Desk --> BookingRepository
+Reports --> BookingRepository
+Desk --> EventBus
+Desk --> Housekeeping
+BookingRepository <|.. MemoryBookings
+MemoryBookings "1" o-- "0..*" Booking
+@enduml

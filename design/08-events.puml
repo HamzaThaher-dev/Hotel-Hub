@@ -1,0 +1,50 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam classBackgroundColor #eff8f6
+skinparam classBorderColor #38645f
+skinparam arrowColor #486863
+skinparam defaultFontName SansSerif
+hide empty members
+package "hotel.events" {
+class BookingEvent <<record>> {
+  + booking() : Booking
+  + action() : String
+}
+class EventBus <<Publisher>> {
+  - listeners : List
+  + publish(event)
+}
+interface BookingListener <<Observer>> {
+  + onEvent(event)
+}
+class EmailListener {
+  + onEvent(event)
+}
+class SmsListener {
+  + onEvent(event)
+}
+class Housekeeping {
+  - tasks : Map
+  + tasks() : Set
+  + clean(roomNumber)
+  + onEvent(event)
+}
+class AuditLog {
+  - lines : List
+  + entries() : List
+  + accept(message)
+  + onEvent(event)
+}
+}
+EventBus "1" o-- "0..*" BookingListener
+EventBus ..> BookingEvent
+BookingListener ..> BookingEvent
+BookingListener <|.. EmailListener
+BookingListener <|.. SmsListener
+BookingListener <|.. Housekeeping
+BookingListener <|.. AuditLog
+@enduml
