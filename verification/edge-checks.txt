@@ -1,0 +1,19 @@
+PASS phone enables SMS
+[PayFast] charged 11600 cents USD
+PASS wrong date
+PASS early no-show
+PASS multi-level undo and redo
+PASS cross-month March report
+PASS cross-month April report
+[PayFast] charged 5800 cents USD
+PASS dirty check-in refused
+PASS no-show with zero refund
+PASS terminal state
+[GlobalPay] 2bbdf869-3be6-4c79-a666-b6bff1c83a7b: charged 58.00 USD
+[GlobalPay] refunded 58.00 for GP-15311596231100
+PASS refund to original gateway at seven-day boundary
+[PayFast] charged 5800 cents USD
+[PayFast] refunded 2900 cents
+PASS two-day boundary
+PASS PayFast decline remains unpaid
+

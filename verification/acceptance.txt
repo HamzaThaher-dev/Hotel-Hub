@@ -1,0 +1,36 @@
+P1 | expected 174.00 | actual 174.00 | PASS
+P2 | expected 231.42 | actual 231.42 | PASS
+P3 | expected 1702.56 | actual 1702.56 | PASS
+P4 | expected 266.22 | actual 266.22 | PASS
+P5 | expected 231.42 | actual 231.42 | PASS
+[PayFast] charged 17400 cents USD
+Y1 | expected CONFIRMED | actual CONFIRMED | PASS
+Y2 | expected 3784.50/GlobalPay declined: DECLINED: over limit/PENDING | actual 3784.50/GlobalPay declined: DECLINED: over limit/PENDING | PASS
+[PayFast] charged 378450 cents USD
+Y3 | expected CONFIRMED | actual CONFIRMED | PASS
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 17400 cents
+R1 | expected 174.00/CANCELLED | actual 174.00/CANCELLED | PASS
+U3 | expected A refunded cancellation cannot be undone | actual A refunded cancellation cannot be undone | PASS
+[PayFast] charged 17400 cents USD
+[PayFast] refunded 8700 cents
+R2 | expected 87.00/CANCELLED | actual 87.00/CANCELLED | PASS
+[PayFast] charged 17400 cents USD
+R3 | expected 0.00/CANCELLED | actual 0.00/CANCELLED | PASS
+[PayFast] charged 170256 cents USD
+[PayFast] refunded 170256 cents
+R4 | expected 1702.56/CANCELLED | actual 1702.56/CANCELLED | PASS
+R5 | expected CANCELLED/0.00 | actual CANCELLED/0.00 | PASS
+L1 | expected Room not available for those dates | actual Room not available for those dates | PASS
+L2 | expected PENDING | actual PENDING | PASS
+L3 | expected Room under maintenance | actual Room under maintenance | PASS
+L4 | expected Invalid state transition: cannot checkIn while PENDING | actual Invalid state transition: cannot checkIn while PENDING | PASS
+[PayFast] charged 31320 cents USD
+L7 | expected 1/0 | actual 1/0 | PASS
+L5 | expected CHECKED_OUT/DIRTY/task=true/events=4/emails=4 | actual CHECKED_OUT/DIRTY/task=true/events=4/emails=4 | PASS
+U1 | expected CHECKED_IN/OCCUPIED/task=false | actual CHECKED_IN/OCCUPIED/task=false | PASS
+U2 | expected CHECKED_OUT/DIRTY/task=true | actual CHECKED_OUT/DIRTY/task=true | PASS
+L6 | expected CHECKED_OUT/AVAILABLE/task=false | actual CHECKED_OUT/AVAILABLE/task=false | PASS
+L8 | expected Invalid email | actual Invalid email | PASS
+All 24 Appendix A scenarios passed.
+
