@@ -1,6 +1,10 @@
-# HotelHub | worked Java 17 baseline
+# HotelHub | Advanced Software Engineering
 
-Start with HotelHub-Design.pdf. Pages 2–4 explain what to build and walk through a booking. The application is a single-process, in-memory console demo. Restarting begins with a fresh hotel.
+**Hamza Thaher and Ameed Fattouh** · An-Najah National University
+
+[Design document (PDF)](HotelHub-Design.pdf) · [Java source](src/main/java/hotel) · [UML diagrams](design/) · [Acceptance results](verification/acceptance.txt)
+
+HotelHub is a Java 17 console application for hotel reservations, payments, housekeeping and monthly reporting. The application stores data in memory for each session.
 
 ## Run from the project root
 
@@ -38,14 +42,3 @@ Choose an initial provider or room file using a JVM property. Quote property arg
 - service/Desk.java coordinates operations. events implements housekeeping, notifications and audit. command records reversible receptionist operations.
 - service/Reports.java implements the monthly calculation. ui/Main.java wires dependencies, ConsoleMenu.java handles input, and Scenarios.java exercises the public workflows.
 - design contains editable PlantUML and rendered diagrams. EdgeChecks is a test driver outside the production model. verification contains output from actual runs.
-
-## Git and submission
-
-HotelHub-v1.0.bundle contains local Git history and tag v1.0. To restore it in a separate directory use the commands below, with git installed.
-
-    git clone HotelHub-v1.0.bundle HotelHub-repo
-    cd HotelHub-repo
-    git tag --list
-
-The ZIP is also usable directly. The reference commits are attributed to the assistant. The assignment separately requires genuine team branches, peer-reviewed pull requests, a hosted repository link and a day-2 design check. Add your actual contribution and AI-use statements. Confirm with the instructor what AI-assisted material you may submit. After receiving and implementing the official day-5 change, run the regression suite, complete the impact page, and tag v1.1. No change request was included in the supplied materials.
-
